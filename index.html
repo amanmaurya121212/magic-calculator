@@ -1,0 +1,75 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <title>Calculator</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="phone-shell" id="app">
+    <header class="status-bar" aria-hidden="true">
+      <span>06:45</span><span class="status-icons">▮▮ ᯤ 🔋63%</span>
+    </header>
+    <section class="top-bar">
+      <button class="expand-icon" id="layoutToggle" aria-label="Toggle calculator layout">⌟⌜</button>
+      <h1 id="appTitle">Calculator</h1>
+      <button class="menu-dot" aria-label="Menu">⋮</button>
+    </section>
+    <section class="display-area">
+      <div class="history" id="history">
+        <div>2.32×9= 20.88</div>
+        <div>lg(10)= 1</div>
+      </div>
+      <div class="display" id="display">0</div>
+    </section>
+    <section class="keys extended-only" id="extendedKeysTop">
+      <button data-fn="noop">2nd</button><button data-fn="noop">deg</button><button data-fn="noop">sin</button><button data-fn="noop">cos</button><button data-fn="noop">tan</button>
+      <button data-op="^">xʸ</button><button data-fn="log">lg</button><button data-fn="ln">ln</button><button data-input="(">(</button><button data-input=")">)</button>
+      <button data-fn="sqrt">√x</button><button class="accent" data-action="clear">AC</button><button class="accent" data-action="backspace">⌫</button><button class="accent" data-op="%">%</button><button class="accent" data-op="÷">÷</button>
+    </section>
+    <section class="keys compact-main" id="mainKeys">
+      <button class="compact-only accent" data-action="clear">AC</button><button class="compact-only accent" data-action="backspace">⌫</button><button class="compact-only accent" data-op="%">%</button><button class="compact-only accent" data-op="÷">÷</button>
+      <button data-input="7">7</button><button data-input="8">8</button><button data-input="9">9</button><button class="accent" data-op="×">×</button>
+      <button data-input="4">4</button><button data-input="5">5</button><button data-input="6">6</button><button class="accent" data-op="−">−</button>
+      <button data-input="1">1</button><button data-input="2">2</button><button data-input="3">3</button><button class="accent" data-op="+">+</button>
+      <button class="accent magic-button" data-action="layout">⌘</button><button data-input="0">0</button><button data-input=".">.</button><button class="equals" data-action="equals">=</button>
+    </section>
+  </main>
+
+  <dialog id="pinDialog" class="modal">
+    <form method="dialog" class="panel" id="pinForm">
+      <h2>Admin PIN</h2>
+      <input id="pinInput" inputmode="numeric" maxlength="4" type="password" placeholder="4 digit PIN" />
+      <p class="error" id="pinError"></p>
+      <div class="row"><button value="cancel">Cancel</button><button class="primary" value="ok">Open</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="adminDialog" class="modal admin-modal">
+    <section class="panel admin-panel">
+      <div class="admin-head"><h2>Magic Settings</h2><button id="closeAdmin">×</button></div>
+      <label class="switch-row">Magic Mode <input type="checkbox" id="magicEnabled" /></label>
+      <label class="switch-row">Vibration <input type="checkbox" id="vibrationEnabled" /></label>
+      <label>Default Layout
+        <select id="layoutSelect"><option value="compact">Mini</option><option value="extended">Extended</option></select>
+      </label>
+      <label>Change PIN
+        <input id="pinSetting" inputmode="numeric" maxlength="4" placeholder="1212" />
+      </label>
+      <hr />
+      <h3>Add / Edit Reveal</h3>
+      <input id="profileLabel" placeholder="Label, e.g. My phone" />
+      <input id="profileOutput" placeholder="Reveal output, e.g. 9876543210" />
+      <input id="profileCodes" inputmode="numeric" placeholder="3-digit codes, comma separated" />
+      <button class="primary" id="saveProfile">Save Reveal</button>
+      <div class="stats" id="stats"></div>
+      <div class="profiles" id="profiles"></div>
+      <button id="resetRotation">Reset Code Rotation</button>
+    </section>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
